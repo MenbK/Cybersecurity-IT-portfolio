@@ -1,20 +1,14 @@
-# Cybersecurity Portfolio Template – Blue Team Edition
+# Menbere Kibret — Cybersecurity Portfolio
 
 [![Next.js](https://img.shields.io/badge/Next.js-15.5-black?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.4-38bdf8?style=flat-square&logo=tailwindcss)](https://tailwindcss.com/)
-[![Security](https://img.shields.io/badge/security-98%2F100-brightgreen?style=flat-square)](docs/SECURITY.md)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-[![Lighthouse](https://img.shields.io/badge/Lighthouse-100-success?style=flat-square)](docs/PERFORMANCE.md)
-[![Zero CVEs](https://img.shields.io/badge/CVEs-0-success?style=flat-square)](#)
-[![CSP Hardened](https://img.shields.io/badge/CSP-Nonce--Based-success?style=flat-square)](#)
-[![Live Demo](https://img.shields.io/badge/demo-live-success?style=flat-square)](https://cybersecurity-portfolio-template.vercel.app/)
 
-**A production-ready, security-hardened portfolio template designed specifically for cybersecurity professionals**
-
-[**🚀 View Live Demo**](https://cybersecurity-portfolio-template.vercel.app/)
-
-Perfect for security analysts, penetration testers, SOC engineers, and anyone in the cybersecurity field looking to showcase their work with a modern, secure, and high-performance portfolio. Maintained by [Marcos Oliveira (@zer0spin)](https://github.com/zer0spin) with support from the Blue Team community.
+**Portfolio site for Menbere Kibret, Cybersecurity Analyst**, built on a security-hardened
+Next.js foundation originally based on
+[zer0spin/cybersecurity-portfolio-template](https://github.com/zer0spin/cybersecurity-portfolio-template).
+See `PROJECT_CONTEXT.md` and `DESIGN_DIRECTION.md` for what changed and why.
 
 ## 🎯 About This Project
 
@@ -468,14 +462,14 @@ Built with insights from:
 ## 📬 Support & Community
 
 - **Documentation**: Complete guides in the [/docs](./docs) folder
-- **Issues**: [Report bugs or request features](https://github.com/zer0spin/cybersecurity-portfolio-template/issues)
-- **Discussions**: [Ask questions and share ideas](https://github.com/zer0spin/cybersecurity-portfolio-template/discussions)
-- **Maintainer**: [Marcos Oliveira (@zer0spin)](https://github.com/zer0spin) — open an issue or discussion for general questions
-- **Security**: See [SECURITY.md](./SECURITY.md) for reporting vulnerabilities or email [zer0spinsec@proton.me](mailto:zer0spinsec@proton.me)
+- **Base template**: [zer0spin/cybersecurity-portfolio-template](https://github.com/zer0spin/cybersecurity-portfolio-template) — see its repository for upstream template issues/discussions.
 
 ## 🙏 Credits
 
-This template was created and is actively maintained by Marcos Oliveira ([@zer0spin](https://github.com/zer0spin)). Community contributions are welcome—reach out via GitHub discussions or email [zer0spinsec@proton.me](mailto:zer0spinsec@proton.me) for responsible disclosure.
+The underlying technical template was originally created by Marcos Oliveira
+([@zer0spin](https://github.com/zer0spin)). This repository is a from-scratch content and
+design rebuild for Menbere Kibret on top of that technical foundation — see
+`PROJECT_CONTEXT.md` and `DESIGN_DIRECTION.md`.
 
 ---
 

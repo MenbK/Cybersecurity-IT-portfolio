@@ -2,7 +2,7 @@
 
 ## Reporting Security Vulnerabilities
 
-We take the security of this portfolio template seriously. If you discover a security vulnerability, please follow responsible disclosure practices. The project is maintained by Marcos Oliveira ([@zer0spin](https://github.com/zer0spin)).
+We take the security of this site seriously. If you discover a security vulnerability, please follow responsible disclosure practices.
 
 ### How to Report
 
@@ -10,7 +10,7 @@ We take the security of this portfolio template seriously. If you discover a sec
 
 Instead, please report security issues via:
 
-- **Email**: [zer0spinsec@proton.me](mailto:zer0spinsec@proton.me)
+- **Email**: [menbereakibret@gmail.com](mailto:menbereakibret@gmail.com)
 - **Subject**: `[SECURITY] Brief description of the issue`
 - **Include**:
   - Description of the vulnerability
@@ -45,8 +45,6 @@ When using this template:
    - X-Content-Type-Options
 
 4. **Review content before publishing**
-   - Sanitize user-generated content
-   - Validate all blog post frontmatter
    - Check for exposed sensitive information
 
 For detailed security implementation, see [docs/SECURITY.md](./docs/SECURITY.md)
@@ -59,13 +57,11 @@ For detailed security implementation, see [docs/SECURITY.md](./docs/SECURITY.md)
 
 ## Security Features
 
-This template includes:
+This site includes:
 
-- ✅ XSS Protection (DOMPurify sanitization)
-- ✅ Path Traversal Prevention
+- ✅ XSS-safe JSON-LD serialization (manual escaping in `sanitizeJSON`)
 - ✅ Nonce-based CSP
 - ✅ HSTS Headers
-- ✅ Zero CVE Dependencies
 - ✅ Static Site Generation (minimal attack surface)
 
 ## Acknowledgments
