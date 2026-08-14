@@ -31,14 +31,16 @@ export default function Header() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: ANIMATION_DURATIONS.smooth }}
-      className="fixed top-0 left-0 right-0 z-40 bg-cyber-dark/90 backdrop-blur-md border-b border-cyber-cyan/10"
+      className="fixed top-0 left-0 right-0 z-40 bg-surface-0/90 backdrop-blur-md border-b border-line"
     >
-      <nav className="container mx-auto px-6 py-4 flex items-center justify-center relative">
-        {/* Desktop Navigation - Centered */}
+      <nav className="container mx-auto px-6 py-4 flex items-center justify-between">
+        <span className="font-mono text-sm text-ink-muted tracking-wide">MK</span>
+
+        {/* Desktop Navigation */}
         <DesktopNav links={navLinks} />
 
-        {/* Right side: Social + Mobile Menu - Absolute positioned */}
-        <div className="absolute right-6 flex items-center gap-4">
+        {/* Right side: Social + Mobile Menu */}
+        <div className="flex items-center gap-4">
           <SocialIcons />
           <MobileMenuButton isOpen={isMenuOpen} onClick={handleMenuToggle} />
         </div>

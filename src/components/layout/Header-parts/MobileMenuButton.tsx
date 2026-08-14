@@ -16,7 +16,7 @@ export function MobileMenuButton({ isOpen, onClick }: MobileMenuButtonProps) {
   return (
     <button
       onClick={onClick}
-      className="lg:hidden p-2 text-cyber-cyan hover:bg-cyber-teal-dark rounded-lg transition-colors"
+      className="lg:hidden p-2 text-ink hover:bg-surface-1 rounded-md transition-colors"
       aria-label="Toggle menu"
       aria-expanded={isOpen}
     >

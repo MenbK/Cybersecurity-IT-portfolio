@@ -68,14 +68,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
       // Default fallback UI
       return (
-        <div className="min-h-screen flex items-center justify-center bg-cyber-dark px-4">
+        <div className="min-h-screen flex items-center justify-center bg-surface-0 px-4">
           <div className="max-w-md w-full text-center">
             <div className="mb-8">
               <div className="text-6xl mb-4">⚠️</div>
-              <h1 className="text-2xl font-bold text-cyber-cyan mb-2">
+              <h1 className="text-2xl font-bold text-ink mb-2">
                 Oops! Something went wrong
               </h1>
-              <p className="text-cyber-gray-light">
+              <p className="text-ink-muted">
                 We&apos;re sorry, but something unexpected happened. Please try refreshing the page.
               </p>
             </div>
@@ -83,14 +83,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <div className="space-y-4">
               <button
                 onClick={() => window.location.reload()}
-                className="w-full px-6 py-3 bg-cyber-cyan text-cyber-dark font-semibold rounded-lg hover:bg-cyber-cyan/90 transition-colors"
+                className="w-full px-6 py-3 bg-signal text-surface-0 font-semibold rounded-md hover:bg-signal/90 transition-colors"
               >
                 Refresh Page
               </button>
 
               <button
                 onClick={() => window.location.href = '/'}
-                className="w-full px-6 py-3 border border-cyber-cyan/30 text-cyber-cyan rounded-lg hover:bg-cyber-cyan/10 transition-colors"
+                className="w-full px-6 py-3 border border-line text-ink-muted rounded-md hover:bg-surface-1 transition-colors"
               >
                 Go to Homepage
               </button>

@@ -18,7 +18,7 @@ interface NavButtonProps {
 
 export function NavButton({ item, isActive, index, staggerDelay, onClick }: NavButtonProps) {
   const Icon = item.icon;
-  
+
   return (
     <m.button
       onClick={onClick}
@@ -26,10 +26,10 @@ export function NavButton({ item, isActive, index, staggerDelay, onClick }: NavB
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: index * staggerDelay }}
       className={`
-        relative group p-3 rounded-xl transition-all duration-300
+        relative group p-3 rounded-md transition-all duration-300
         ${isActive
-          ? 'bg-cyber-cyan text-cyber-dark shadow-neon-cyan'
-          : 'text-cyber-gray-light hover:text-cyber-cyan hover:bg-cyber-navy/50'
+          ? 'bg-signal text-surface-0'
+          : 'text-ink-muted hover:text-ink hover:bg-surface-2'
         }
       `}
       aria-label={item.label}
@@ -38,14 +38,14 @@ export function NavButton({ item, isActive, index, staggerDelay, onClick }: NavB
       <Icon size={20} />
 
       {/* Tooltip - Shows on hover regardless of active state */}
-      <span 
+      <span
         className={`
-          absolute right-full mr-4 top-1/2 -translate-y-1/2 
-          px-3 py-2 rounded-lg text-sm whitespace-nowrap 
+          absolute right-full mr-4 top-1/2 -translate-y-1/2
+          px-3 py-2 rounded-md text-sm whitespace-nowrap
           opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none
-          ${isActive 
-            ? 'bg-cyber-dark border border-cyber-cyan/50 text-cyber-cyan' 
-            : 'bg-cyber-dark border border-cyber-cyan/30 text-cyber-gray-light'
+          ${isActive
+            ? 'bg-surface-1 border border-signal/50 text-signal'
+            : 'bg-surface-1 border border-line text-ink-muted'
           }
         `}
       >

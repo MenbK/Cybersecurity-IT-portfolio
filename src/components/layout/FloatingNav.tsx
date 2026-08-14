@@ -30,7 +30,7 @@ function FloatingNav() {
       className="fixed inset-y-0 right-8 z-50 hidden lg:flex flex-col justify-center gap-2"
       aria-label="Main navigation"
     >
-      <div className="flex flex-col gap-2 bg-cyber-teal-dark/80 backdrop-blur-md border border-cyber-cyan/20 rounded-2xl p-3">
+      <div className="flex flex-col gap-2 bg-surface-1/90 backdrop-blur-md border border-line rounded-xl p-3">
         {/* Main Navigation */}
         {NAV_ITEMS.map((item, index) => (
           <NavButton

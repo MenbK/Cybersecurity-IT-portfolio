@@ -6,5 +6,5 @@
 'use client';
 
 export function NavDivider() {
-  return <div className="h-px bg-cyber-cyan/20 my-2" />;
+  return <div className="h-px bg-line my-2" />;
 }

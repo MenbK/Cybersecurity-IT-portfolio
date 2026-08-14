@@ -7,7 +7,7 @@
 
 import { m, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
-import { Github, Linkedin, Twitter } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { socialConfig } from '@/config/social.config';
 
 interface NavLink {
@@ -26,11 +26,10 @@ export function MobileMenu({ isOpen, links, onClose }: MobileMenuProps) {
   const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     onClose();
-    
-    // Extract section ID from href (remove #)
+
     const sectionId = href.replace('#', '');
     const element = document.getElementById(sectionId);
-    
+
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -43,7 +42,7 @@ export function MobileMenu({ isOpen, links, onClose }: MobileMenuProps) {
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: 'auto', opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
-          className="lg:hidden bg-cyber-teal-dark border-t border-cyber-cyan/10 overflow-hidden"
+          className="lg:hidden bg-surface-0 border-t border-line overflow-hidden"
         >
           <div className="container mx-auto px-6 py-4 flex flex-col gap-2">
             {links.map((link) =>
@@ -52,7 +51,7 @@ export function MobileMenu({ isOpen, links, onClose }: MobileMenuProps) {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleAnchorClick(e, link.href)}
-                  className="px-4 py-3 text-cyber-gray-light hover:text-cyber-cyan hover:bg-cyber-navy/50 rounded-lg transition-colors cursor-pointer"
+                  className="px-4 py-3 text-ink-muted hover:text-ink hover:bg-surface-1 rounded-md transition-colors cursor-pointer"
                 >
                   {link.label}
                 </a>
@@ -61,7 +60,7 @@ export function MobileMenu({ isOpen, links, onClose }: MobileMenuProps) {
                   key={link.href}
                   href={link.href}
                   onClick={onClose}
-                  className="px-4 py-3 text-cyber-gray-light hover:text-cyber-cyan hover:bg-cyber-navy/50 rounded-lg transition-colors"
+                  className="px-4 py-3 text-ink-muted hover:text-ink hover:bg-surface-1 rounded-md transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -69,36 +68,34 @@ export function MobileMenu({ isOpen, links, onClose }: MobileMenuProps) {
             )}
 
             {/* Social Links - Mobile */}
-            <div className="flex items-center gap-4 px-4 py-3 mt-2 border-t border-cyber-cyan/10">
+            <div className="flex items-center gap-6 px-4 py-3 mt-2 border-t border-line">
               <a
                 href={socialConfig.linkedin.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-cyber-cyan hover:text-white transition-colors"
+                className="flex items-center gap-2 text-ink-muted hover:text-ink transition-colors"
                 aria-label={socialConfig.linkedin.label}
               >
                 <Linkedin size={18} />
                 <span>LinkedIn</span>
               </a>
               <a
-                href={socialConfig.twitter.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-blue-400 hover:text-white transition-colors"
-                aria-label={socialConfig.twitter.label}
-              >
-                <Twitter size={18} />
-                <span>Twitter</span>
-              </a>
-              <a
                 href={socialConfig.github.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-cyber-gray-light hover:text-white transition-colors"
+                className="flex items-center gap-2 text-ink-muted hover:text-ink transition-colors"
                 aria-label={socialConfig.github.label}
               >
                 <Github size={18} />
                 <span>GitHub</span>
+              </a>
+              <a
+                href={socialConfig.email.url}
+                className="flex items-center gap-2 text-ink-muted hover:text-ink transition-colors"
+                aria-label={socialConfig.email.label}
+              >
+                <Mail size={18} />
+                <span>Email</span>
               </a>
             </div>
           </div>
