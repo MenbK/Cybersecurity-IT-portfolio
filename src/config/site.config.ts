@@ -2,71 +2,67 @@
  * Site Configuration
  *
  * Central configuration for site-wide metadata, branding, and URLs.
- * ⚠️ IMPORTANT: Update these values with your own information!
- *
- * This is a template - replace all placeholder values with your actual details.
+ * Sourced from Resume.pdf — see PROJECT_CONTEXT.md.
  */
 
 export const siteConfig = {
   /**
    * Site identity and branding
-   * Replace with your name and professional details
    */
-  name: 'Your Name - Cybersecurity Professional',
-  codename: 'your-handle', // Your preferred username/handle
+  name: 'Menbere Kibret — Cybersecurity Analyst',
+  codename: 'menberekibret',
   author: {
-    name: 'Your Full Name',
-    codename: 'your-handle',
-    jobTitle: 'Cybersecurity Specialist | Blue Team', // Your professional title
-    tagline: 'Your professional tagline or motto',
-    description: 'Your professional bio. Describe your background, expertise, and what makes you unique in the cybersecurity field.',
-    organization: 'Your Organization or Independent',
+    name: 'Menbere Kibret',
+    codename: 'menberekibret',
+    jobTitle: 'Cybersecurity Analyst',
+    tagline: 'SOC, SIEM & security operations — 15+ years in IT, 4+ years specialized in cybersecurity.',
+    description:
+      'Cybersecurity Analyst at Interface Technologies in Toronto, monitoring SIEM and SOC platforms, running vulnerability assessments against the MITRE ATT&CK framework, and administering Active Directory, IAM, and PAM. 15+ years of progressive IT and cybersecurity experience across security operations, systems administration, and security automation.',
+    organization: 'Interface Technologies',
   },
 
   /**
    * Site URLs and domains
-   * Update with your actual domain
+   * Placeholder until a production domain is chosen — see FUTURE_IMPLEMENTATIONS.md.
    */
   urls: {
-    base: 'https://yourdomain.com',
-    canonical: 'https://yourdomain.com',
+    base: 'https://menberekibret.com',
+    canonical: 'https://menberekibret.com',
   },
 
   /**
    * Default SEO metadata
-   * Customize for better search engine optimization
    */
   seo: {
-    title: 'Your Name - Cybersecurity Professional Portfolio',
-    description: 'Professional portfolio showcasing cybersecurity projects, blog posts, and expertise. Specializing in [your specializations].',
+    title: 'Menbere Kibret — Cybersecurity Analyst Portfolio',
+    description:
+      'Portfolio of Menbere Kibret, a Toronto-based Cybersecurity Analyst specializing in SOC operations, SIEM monitoring, vulnerability assessment, and Active Directory/IAM administration.',
     keywords: [
-      'cybersecurity',
-      'blue team',
-      'defensive security',
-      'security analyst',
+      'cybersecurity analyst',
+      'security operations',
       'SOC analyst',
       'SIEM',
       'incident response',
-      'threat hunting',
-      'security operations',
-      'your name', // Replace with your actual name
-      'your handle', // Replace with your handle
+      'vulnerability assessment',
+      'MITRE ATT&CK',
+      'Active Directory',
+      'identity and access management',
+      'Toronto',
+      'Menbere Kibret',
     ],
   },
 
   /**
-   * Default OG image
-   * Path to your social media preview image (recommended: 1200x630px)
+   * Default OG image — generated at build time via src/app/opengraph-image.tsx
    */
-  defaultImage: '/images/site/og-default.png',
+  defaultImage: '/opengraph-image',
 
   /**
    * Supported languages
-   * Add or remove languages as needed
    */
   languages: {
     default: 'en-US',
-    supported: ['en-US'], // Add 'pt-BR', 'es-ES', etc. as needed
+    supported: ['en-US'],
   },
 
   /**
@@ -74,34 +70,32 @@ export const siteConfig = {
    */
   theme: {
     defaultMode: 'dark',
-    color: '#0a1929', // Your brand color in hex
+    color: '#0b0d10',
   },
 
   /**
-   * Educational background
-   * Update with your actual educational institutions
+   * Educational background (for schema.org alumniOf)
    */
   education: [
-    {
-      name: 'Your University Name',
-      type: 'EducationalOrganization',
-    },
-    // Add more education entries as needed
+    { name: 'Addis Ababa University', type: 'EducationalOrganization' },
+    { name: 'Defense Engineering College', type: 'EducationalOrganization' },
+    { name: 'Humber Polytechnic', type: 'EducationalOrganization' },
+    { name: 'Toronto School of Management', type: 'EducationalOrganization' },
   ],
 
   /**
    * Areas of expertise
-   * List your key skills and specializations
    */
   expertise: [
-    'Cybersecurity',
-    'Blue Team Operations',
-    'SIEM',
-    'Incident Response',
-    'Threat Hunting',
-    'Security Operations Center',
-    'Defensive Security',
-    // Add your specific expertise areas
+    'Cybersecurity Operations (SOC/SIEM)',
+    'Threat Monitoring & Incident Response',
+    'Vulnerability Assessment & Risk Analysis',
+    'Active Directory Administration',
+    'Identity & Access Management',
+    'Windows & Linux Administration',
+    'Security Automation & Scripting',
+    'Cloud Technologies (Microsoft Azure)',
+    'Technical Documentation & SOP Development',
   ],
 } as const;
 
