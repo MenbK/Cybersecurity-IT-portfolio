@@ -17,8 +17,14 @@ import { useScrollTracking } from '@/hooks/useScrollTracking';
 import { NavButton, SocialLink, NavDivider } from './FloatingNav-parts/index';
 
 function FloatingNav() {
-  const { scrollToSection, isHome } = useNavigation();
-  const activeSection = useScrollTracking(getAllNavIds(), isHome);
+  const { scrollToSection, isHome, pathname } = useNavigation();
+  const scrollActiveSection = useScrollTracking(getAllNavIds(), isHome);
+  // On standalone pages, scroll-tracking never runs (it's scoped to the homepage's
+  // in-page sections), so derive the active item from the route instead — otherwise
+  // the nav gets stuck highlighting "Home" on every other page.
+  const activeSection = isHome
+    ? scrollActiveSection
+    : NAV_ITEMS.find((item) => item.href === pathname)?.id ?? '';
 
   const handleNavClick = (id: string, href?: string) => {
     scrollToSection(id, href);
