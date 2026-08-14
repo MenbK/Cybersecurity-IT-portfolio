@@ -1,21 +1,14 @@
 import { MetadataRoute } from 'next';
-import { getAllPostSlugs } from '@/lib/blog';
-import { getAllLabSlugs } from '@/lib/homelabs';
 import { siteConfig } from '@/config/site.config';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.urls.canonical;
-  
-  // Get all blog post slugs
-  const blogSlugs = getAllPostSlugs();
-  const homelabSlugs = getAllLabSlugs();
-  
-  // Static pages
-  const staticPages: MetadataRoute.Sitemap = [
+
+  return [
     {
-  url: baseUrl,
+      url: baseUrl,
       lastModified: new Date(),
-      changeFrequency: 'weekly',
+      changeFrequency: 'monthly',
       priority: 1,
     },
     {
@@ -25,10 +18,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/projects`,
+      url: `${baseUrl}/work`,
       lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/experience`,
@@ -37,22 +30,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/formation`,
+      url: `${baseUrl}/education`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/homelabs`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.85,
     },
     {
       url: `${baseUrl}/contact`,
@@ -61,21 +42,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
   ];
-
-  // Blog posts
-  const blogPages: MetadataRoute.Sitemap = blogSlugs.map((slug) => ({
-    url: `${baseUrl}/blog/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
-
-  const homelabPages: MetadataRoute.Sitemap = homelabSlugs.map((slug) => ({
-    url: `${baseUrl}/homelabs/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
-
-  return [...staticPages, ...blogPages, ...homelabPages];
 }
