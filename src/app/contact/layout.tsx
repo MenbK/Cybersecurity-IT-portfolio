@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import { generateSEO } from '@/lib/seo';
 
 export const metadata: Metadata = generateSEO({
-  title: 'Contact - Drop a Secure Message',
-  description: 'Connect for cybersecurity collaboration, consulting, security discussions, or Blue Team opportunities. Available for projects and professional networking.',
+  title: 'Contact',
+  description:
+    'Contact Menbere Kibret, a Toronto-based Cybersecurity Analyst, for SOC/security operations opportunities or professional networking.',
   url: '/contact',
   type: 'website',
-  tags: ['contact', 'cybersecurity consulting', 'blue team collaboration', 'security networking', 'professional contact'],
+  tags: ['contact', 'cybersecurity analyst', 'SOC opportunities', 'professional networking'],
 });
 
 export default function ContactLayout({

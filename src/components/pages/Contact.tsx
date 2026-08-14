@@ -1,83 +1,70 @@
 'use client';
 
 import { m } from 'framer-motion';
-import { Mail, Linkedin, Github, ExternalLink } from 'lucide-react';
-import TypewriterAnimation from '@/components/ui/TypewriterAnimation';
+import { Mail, Linkedin, Github, ExternalLink, Download } from 'lucide-react';
+import { socialConfig } from '@/config/social.config';
+
+interface ContactSectionProps {
+  /** Render the heading as the page's <h1> when this section is the standalone /contact page. */
+  standalone?: boolean;
+}
 
 interface ContactMethod {
   name: string;
   icon: React.ReactNode;
   href: string;
   description: string;
-  color: string;
 }
 
 const contactMethods: ContactMethod[] = [
   {
     name: 'LinkedIn',
-    icon: <Linkedin size={24} />,
-    href: 'https://linkedin.com/in/your-linkedin-username',
+    icon: <Linkedin size={22} strokeWidth={1.75} />,
+    href: socialConfig.linkedin.url,
     description: 'Connect for professional networking',
-    color: 'border-cyber-cyan/30 hover:border-cyber-cyan hover:shadow-glow-cyan text-cyber-cyan'
-  },
-  {
-    name: 'GitHub',
-    icon: <Github size={24} />,
-    href: 'https://github.com/yourusername',
-    description: 'View my open source projects',
-    color: 'border-cyber-gray/30 hover:border-cyber-gray-light hover:shadow-glow-cyan text-cyber-gray-light'
   },
   {
     name: 'Email',
-    icon: <Mail size={24} />,
-    href: 'mailto:your.email@example.com',
-    description: 'Send me a secure email',
-    color: 'border-cyber-green/30 hover:border-cyber-green hover:shadow-glow-green text-cyber-green'
-  }
+    icon: <Mail size={22} strokeWidth={1.75} />,
+    href: socialConfig.email.url,
+    description: socialConfig.email.address,
+  },
+  {
+    name: 'GitHub',
+    icon: <Github size={22} strokeWidth={1.75} />,
+    href: socialConfig.github.url,
+    description: 'View repositories',
+  },
 ];
 
-export default function ContactSection() {
+export default function ContactSection({ standalone = false }: ContactSectionProps) {
+  const Heading = standalone ? 'h1' : 'h2';
+
   return (
-    <section
-      id="contact"
-      className="min-h-screen py-20 bg-gradient-to-br from-cyber-teal-dark via-cyber-dark to-cyber-darker flex items-center"
-    >
+    <section id="contact" className="py-24 bg-surface-0 border-t border-line">
       <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto">
-
-
+        <div className="max-w-4xl">
           {/* Section Header */}
           <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="mb-12 max-w-2xl"
           >
-            <m.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="text-cyber-green font-mono text-sm mb-4 tracking-widest"
-            >
-              SECURE CONTACT
-            </m.p>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Drop a <span className="text-cyber-green">Secure Message</span>
-            </h2>
-            <p className="text-cyber-gray-light text-lg max-w-2xl mx-auto mb-6">
-              For sensitive topics, reach out through the channels below. Encrypted links and trusted networks are always preferred.
+            <p className="font-mono text-xs text-signal tracking-widest uppercase mb-4">
+              05 — Contact
             </p>
-            <m.div
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mx-auto w-24 h-1 bg-gradient-to-r from-transparent via-cyber-green to-transparent"
-            />
+            <Heading className="text-4xl md:text-5xl font-bold text-ink mb-4 tracking-tight">
+              Get in Touch
+            </Heading>
+            <p className="text-ink-muted text-lg leading-relaxed">
+              Open to SOC/security operations, security automation, and hybrid IT-security
+              roles. Reach out directly, or download the full résumé below.
+            </p>
           </m.div>
 
           {/* Contact Methods */}
-          <div className="grid md:grid-cols-3 gap-4 mb-16">
+          <div className="grid md:grid-cols-3 gap-4 mb-6">
             {contactMethods.map((method, index) => (
               <m.a
                 key={method.name}
@@ -87,55 +74,35 @@ export default function ContactSection() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={`
-                  flex flex-col items-center justify-center p-6 bg-cyber-teal-dark/30 backdrop-blur-sm border rounded-lg
-                  transition-all duration-300 group hover:scale-105
-                  ${method.color}
-                `}
+                transition={{ delay: index * 0.08 }}
+                className="group flex flex-col p-6 bg-surface-1 border border-line rounded-lg hover:border-line-strong transition-all duration-300"
               >
-                <div className="w-12 h-12 rounded-lg bg-cyber-navy/50 flex items-center justify-center mb-3">
-                  {method.icon}
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-signal">{method.icon}</span>
+                  <ExternalLink
+                    size={14}
+                    className="text-ink-faint opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                  />
                 </div>
-                <h3 className="text-base font-bold text-white mb-1">
-                  {method.name}
-                </h3>
-                <p className="text-cyber-gray text-xs text-center">
-                  {method.description}
-                </p>
-                <ExternalLink
-                  size={14}
-                  className="mt-3 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all"
-                />
+                <h3 className="text-base font-semibold text-ink mb-1">{method.name}</h3>
+                <p className="text-ink-muted text-sm">{method.description}</p>
               </m.a>
             ))}
           </div>
 
-          {/* Decorative Footer */}
-          <m.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+          {/* Resume download */}
+          <m.a
+            href="/resume.pdf"
+            download
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.4 }}
-            className="flex flex-col items-center gap-6 mb-16"
+            transition={{ delay: 0.3 }}
+            className="inline-flex items-center gap-3 px-6 py-3 bg-signal text-surface-0 font-semibold rounded-md hover:bg-signal/90 transition-colors duration-300"
           >
-            <div className="flex items-center gap-4">
-              <div className="h-px w-16 bg-gradient-to-r from-transparent to-cyber-cyan/30" />
-              <TypewriterAnimation
-                text="by ~/yourusername"
-                speed={150}
-                className="text-2xl font-bold"
-                delay={1000}
-              />
-              <div className="h-px w-16 bg-gradient-to-l from-transparent to-cyber-cyan/30" />
-            </div>
-            <TypewriterAnimation
-              text="[OK] Fighting digital entropy since 2025..."
-              speed={150}
-              className="text-lg font-mono text-cyber-gray-light"
-              delay={1400}
-            />
-          </m.div>
+            <Download size={18} />
+            Download Résumé
+          </m.a>
         </div>
       </div>
     </section>

@@ -3,17 +3,14 @@
  * Centralized navigation items for consistent routing across the application
  */
 
-import { 
-  Home, 
-  Briefcase, 
-  GraduationCap, 
-  FolderGit2, 
-  FileText, 
+import {
+  Home,
+  Briefcase,
+  GraduationCap,
+  FolderGit2,
   Mail,
   Linkedin,
   Github,
-  Twitter,
-  FlaskConical
 } from 'lucide-react';
 
 export interface NavItem {
@@ -29,47 +26,35 @@ export interface NavItem {
  * Used in FloatingNav and mobile navigation
  */
 export const NAV_ITEMS: NavItem[] = [
-  { 
-    id: 'home', 
-    icon: Home, 
-    label: 'Home', 
-    href: '/' 
+  {
+    id: 'home',
+    icon: Home,
+    label: 'Home',
+    href: '/',
   },
-  { 
-    id: 'projects-preview', 
-    icon: FolderGit2, 
-    label: 'Projects', 
-    href: '/projects' 
+  {
+    id: 'work',
+    icon: FolderGit2,
+    label: 'Selected Work',
+    href: '/work',
   },
-  { 
-    id: 'homelabs-preview', 
-    icon: FlaskConical, 
-    label: 'Home Labs', 
-    href: '/homelabs' 
+  {
+    id: 'experience',
+    icon: Briefcase,
+    label: 'Experience',
+    href: '/experience',
   },
-  { 
-    id: 'formation', 
-    icon: GraduationCap, 
-    label: 'Formation', 
-    href: '/formation' 
+  {
+    id: 'education',
+    icon: GraduationCap,
+    label: 'Education',
+    href: '/education',
   },
-  { 
-    id: 'experience', 
-    icon: Briefcase, 
-    label: 'Experience', 
-    href: '/experience' 
-  },
-  { 
-    id: 'blog-preview', 
-    icon: FileText, 
-    label: 'Blog', 
-    href: '/blog' 
-  },
-  { 
-    id: 'contact', 
-    icon: Mail, 
-    label: 'Contact', 
-    href: '/contact' 
+  {
+    id: 'contact',
+    icon: Mail,
+    label: 'Contact',
+    href: '/contact',
   },
 ];
 
@@ -83,21 +68,14 @@ export const SOCIAL_ITEMS: NavItem[] = [
     icon: Linkedin,
     label: 'LinkedIn',
     isExternal: true,
-    href: 'https://linkedin.com/in/your-linkedin-username'
+    href: 'https://linkedin.com/in/menberekibret',
   },
   {
     id: 'github',
     icon: Github,
     label: 'GitHub',
     isExternal: true,
-    href: 'https://github.com/yourusername'
-  },
-  {
-    id: 'twitter',
-    icon: Twitter,
-    label: 'X (Twitter)',
-    isExternal: true,
-    href: 'https://twitter.com/yourusername'
+    href: 'https://github.com/MenbereKibret',
   },
 ];
 
@@ -107,10 +85,10 @@ export const SOCIAL_ITEMS: NavItem[] = [
 export const NAV_CONFIG = {
   // Scroll offset for active section detection (default value, can be calculated dynamically)
   scrollOffset: 300,
-  
+
   // Smooth scroll behavior
   scrollBehavior: 'smooth' as ScrollBehavior,
-  
+
   // Animation delays (in seconds)
   animationDelays: {
     baseDelay: 0.1,

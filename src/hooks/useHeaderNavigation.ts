@@ -26,11 +26,9 @@ export function useHeaderNavigation() {
       return [
         { href: '#home', label: 'Home', isAnchor: true },
         { href: '/about', label: 'About', isAnchor: false },
-        { href: '#projects-preview', label: 'Projects', isAnchor: true },
-        { href: '#homelabs-preview', label: 'Home Labs', isAnchor: true },
-        { href: '#formation', label: 'Formation', isAnchor: true },
+        { href: '#work', label: 'Selected Work', isAnchor: true },
         { href: '#experience', label: 'Experience', isAnchor: true },
-        { href: '/blog', label: 'Blog', isAnchor: false },
+        { href: '#education', label: 'Education', isAnchor: true },
         { href: '#contact', label: 'Contact', isAnchor: true },
       ];
     }
@@ -38,11 +36,9 @@ export function useHeaderNavigation() {
     return [
       { href: '/', label: 'Home', isAnchor: false },
       { href: '/about', label: 'About', isAnchor: false },
-      { href: '/projects', label: 'Projects', isAnchor: false },
-  { href: '/homelabs', label: 'Home Labs', isAnchor: false },
-      { href: '/formation', label: 'Formation', isAnchor: false },
+      { href: '/work', label: 'Selected Work', isAnchor: false },
       { href: '/experience', label: 'Experience', isAnchor: false },
-      { href: '/blog', label: 'Blog', isAnchor: false },
+      { href: '/education', label: 'Education', isAnchor: false },
       { href: '/contact', label: 'Contact', isAnchor: false },
     ];
   };
