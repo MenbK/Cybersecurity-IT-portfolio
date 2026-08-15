@@ -78,6 +78,16 @@ export default function EducationSection({ standalone = false }: EducationSectio
               >
                 <h4 className="text-sm font-semibold text-ink mb-1">{item.name}</h4>
                 <p className="font-mono text-xs text-ink-muted">{item.issuer}</p>
+                {item.credentialUrl && (
+                  <a
+                    href={item.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block mt-2 font-mono text-xs text-signal hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal focus-visible:outline-offset-2 rounded-sm"
+                  >
+                    Verify credential →
+                  </a>
+                )}
               </m.div>
             ))}
             {recognitions.map((item) => (
