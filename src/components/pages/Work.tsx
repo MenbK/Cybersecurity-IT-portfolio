@@ -53,7 +53,7 @@ export default function WorkSection({ standalone = false }: WorkSectionProps) {
 
               <p className="text-ink-muted leading-relaxed mb-5">{item.description}</p>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 mb-5">
                 {item.tools.map((tool) => (
                   <span
                     key={tool}
@@ -63,6 +63,17 @@ export default function WorkSection({ standalone = false }: WorkSectionProps) {
                   </span>
                 ))}
               </div>
+
+              {item.artifactUrl && (
+                <a
+                  href={item.artifactUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block font-mono text-xs text-signal hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal focus-visible:outline-offset-2 rounded-sm"
+                >
+                  View project artifacts →
+                </a>
+              )}
             </m.div>
           ))}
         </div>

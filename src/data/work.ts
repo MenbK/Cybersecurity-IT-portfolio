@@ -4,6 +4,7 @@ export interface WorkEntry {
   period: string;
   description: string;
   tools: string[];
+  artifactUrl?: string;
 }
 
 /**
@@ -19,6 +20,8 @@ export const work: WorkEntry[] = [
     description:
       'Automated recurring security scanning processes with Python and Bash scripts, reducing manual effort and improving the accuracy of security reporting.',
     tools: ['Python', 'Bash'],
+    artifactUrl:
+      'https://github.com/MenbK/Cybersecurity-project-files/tree/main/automated-vulnerability-scanning',
   },
   {
     title: 'SIEM–Slack Alert Integration',
